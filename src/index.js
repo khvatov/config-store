@@ -11,7 +11,7 @@ const port = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
-app.user('/api', apiRouter);
+app.use('/api', apiRouter);
 app.get('/', (req, res) => {
   res.send('Hello, World!');
 });

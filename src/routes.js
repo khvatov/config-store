@@ -56,13 +56,17 @@ apiRouter.post('/kv', async (req, res) => {
 apiRouter.put('/kv/:key', async (req, res) => {
     const { key } = req.params;
     const { value } = req.body;
-    if (!key || !value) {
-        return res.status(400).json({ error: 'Key and value are required' });
+
+    console.debug("Key: " + key);
+    console.debug("Value: "+ value);
+
+    if (!value) {
+        return res.status(400).json({ error: 'Value is required' });
     }
 
 
     try {
-        const [updatedCount] = await KV.update({ where: { key: key } }, { value: value });
+        const [updatedCount] = await KV.update( { value }, { where: { key: key } });
         
         if (updatedCount === 0) {
             return res.status(404).json({ error: 'Key not found' });

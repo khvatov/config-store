@@ -1,0 +1,42 @@
+GET http://localhost:3000/api/kv
+
+###
+
+POST http://localhost:3000/api/kv HTTP/1.1
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+
+{
+    "value": "blue"
+}
+
+###
+
+POST http://localhost:3000/api/kv HTTP/1.1
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+
+{
+    "key": "primary",
+    "value": "blue"
+}
+
+###
+
+GET http://localhost:3000/api/kv/primary HTTP/1.1
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+
+###
+
+PUT  http://localhost:3000/api/kv/primary HTTP/1.1
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+
+{
+    "key": "primary",
+    "value": "blue"
+}
